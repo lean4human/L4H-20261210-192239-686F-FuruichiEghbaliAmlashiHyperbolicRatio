@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192239-686F-FuruichiEghbaliAmlashiHyperbolicRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $r\\in\\mathbb{R}$ define $\\phi_r\\colon\\mathbb{R}\\to\\mathbb{R}$ by\n\n$$\\phi_r(t)=\\begin{cases}\\dfrac{t(\\cosh t)^{1-r}}{\\sinh t},&t\\ne 0,\\\\[4pt]1,&t=0.\\end{cases}$$\n\nProve that for every real $r<1$, the function $\\phi_r$, viewed as complex-valued, is not positive definite on $\\mathbb{R}$.",
+          "title": "Furuichi–Eghbali Amlashi’s conjecture on the failure of positive definiteness of the hyperbolic ratio",
+          "value": "The conjecture determines the failure of the mean-ratio criterion below $r=1$. For $0\\le r<1$, the criterion then implies that the comparison $K_r\\preccurlyeq L$ fails for the class of all unitarily invariant norms. At $r=2/3$ the scalar and Hilbert–Schmidt comparisons still hold."
+        },
+        "zh": {
+          "statement": "对 $r\\in\\mathbb{R}$，定义函数 $\\phi_r\\colon\\mathbb{R}\\to\\mathbb{R}$\n\n$$\\phi_r(t)=\\begin{cases}\\dfrac{t(\\cosh t)^{1-r}}{\\sinh t},&t\\ne 0,\\\\[4pt]1,&t=0.\\end{cases}$$\n\n证明对每个实数 $r<1$，将 $\\phi_r$ 视为复值函数时，它在 $\\mathbb{R}$ 上不正定。",
+          "title": "Furuichi 与 Eghbali Amlashi 的双曲函数比值非正定性猜想",
+          "value": "该猜想确定平均值比值在 $r<1$ 时的正定性。对 $0\\le r<1$，由原文的比值判据可知，比较 $K_r\\preccurlyeq L$ 无法对所有酉不变范数统一成立。在 $r=2/3$ 时，标量比较和希尔伯特–施密特范数比较仍成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shigeru Furuichi",
+          "Mehdi Eghbali Amlashi"
+        ],
+        "locator": "arXiv:2203.01134v2, §3, Remark 3.2(i), printed and PDF pp. 8–9. The ratio is defined at the foot of p. 8, and the conjecture appears on p. 9 after the numerical examples.",
+        "path": "README.md",
+        "prior_credit": "Furuichi and Eghbali Amlashi formulated the conjecture and reported numerical witnesses for r = 2/3 and r = 0.9. The cited TrureTuring declaration proves the conjecture for every real r < 1.",
+        "revision": "07c649d6d2d1a0f5f32ddd5e24372e7117fe7bc2",
+        "sha256": "8d2b2a97267b503aa3c775e09dcc9740eb05c2a35923716d59282229f8f92496"
+      },
+      "state": "preparing",
+      "target_digest": "1c43462b7c5505b4bae58e6a8b133b2e894e2fbd313d6fb3ac8422a337556ca0"
+    }
+  }
 }
