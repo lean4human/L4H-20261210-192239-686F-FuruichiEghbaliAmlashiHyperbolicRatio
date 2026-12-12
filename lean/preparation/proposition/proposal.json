@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $r\\in\\mathbb{R}$ define $\\phi_r\\colon\\mathbb{R}\\to\\mathbb{R}$ by\n\n$$\\phi_r(t)=\\begin{cases}\\dfrac{t(\\cosh t)^{1-r}}{\\sinh t},&t\\ne 0,\\\\[4pt]1,&t=0.\\end{cases}$$",
+      "id": "ratio",
+      "lean_fragment": "noncomputable def furuichiEghbaliAmlashiPhi (r t : ℝ) : ℝ :=\n  if t = 0 then 1 else t * Real.cosh t ^ (1 - r) / Real.sinh t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A function $f\\colon\\mathbb{R}\\to\\mathbb{C}$ is positive definite if for every $m\\in\\mathbb{N}$ and all $x_1,\\ldots,x_m\\in\\mathbb{R}$, the matrix $[f(x_j-x_i)]_{i,j=1}^{m}$ is positive semidefinite.",
+      "id": "positive-definiteness",
+      "lean_fragment": "def furuichiEghbaliAmlashiPositiveDefinite (f : ℝ → ℂ) : Prop :=\n  ∀ (m : ℕ) (x : Fin m → ℝ),\n    Matrix.PosSemidef (fun i j ↦ f (x j - x i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $r<1$, the function $\\phi_r$, viewed as complex-valued, is not positive definite on $\\mathbb{R}$.",
+      "id": "all-real-parameters-below-one",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℝ, r < 1 →\n    ¬ furuichiEghbaliAmlashiPositiveDefinite\n      (fun t => (furuichiEghbaliAmlashiPhi r t : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2eab1a08a79c3b56ca2ca7804fd6b23717facc2d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete conjecture for the continuously extended hyperbolic ratio. The fixed TrureTuring theorem establishes failure of positive definiteness for every real parameter strictly below one.",
+      "credit": "Shigeru Furuichi and Mehdi Eghbali Amlashi posed the conjecture and presented numerical witnesses at two thirds and nine tenths. The cited TrureTuring declaration provides the full formal proof.",
+      "motivation": "The ratio tests whether the logarithmic mean bounds the geometric bridge mean for all unitarily invariant norms throughout the mean parameter range from zero inclusive to one exclusive. At two thirds the scalar and Hilbert–Schmidt bounds motivate the stronger norm comparison.",
+      "statement": "For $r\\in\\mathbb{R}$ define $\\phi_r\\colon\\mathbb{R}\\to\\mathbb{R}$ by\n\n$$\\phi_r(t)=\\begin{cases}\\dfrac{t(\\cosh t)^{1-r}}{\\sinh t},&t\\ne 0,\\\\[4pt]1,&t=0.\\end{cases}$$\n\nProve that for every real $r<1$, the function $\\phi_r$, viewed as complex-valued, is not positive definite on $\\mathbb{R}$.",
+      "title": "Furuichi–Eghbali Amlashi’s conjecture on the failure of positive definiteness of the hyperbolic ratio"
+    },
+    "zh": {
+      "contribution": "冻结目标完整陈述了连续延拓后的双曲函数比值猜想。固定版本的 TrureTuring 定理证明，对每个严格小于一的实参数，该比值都不正定。",
+      "credit": "Shigeru Furuichi 和 Mehdi Eghbali Amlashi 提出了猜想，并给出参数为三分之二和十分之九的数值见证。引文所列 TrureTuring 声明给出覆盖整个参数范围的形式证明。",
+      "motivation": "在参数从零到一且不取一的均值范围内，该比值用于判断以对数平均为几何桥接平均上界的比较能否对所有酉不变范数统一成立。参数为三分之二时，标量比较和希尔伯特–施密特范数比较提供了研究更强范数比较的动机。",
+      "statement": "对 $r\\in\\mathbb{R}$，定义函数 $\\phi_r\\colon\\mathbb{R}\\to\\mathbb{R}$\n\n$$\\phi_r(t)=\\begin{cases}\\dfrac{t(\\cosh t)^{1-r}}{\\sinh t},&t\\ne 0,\\\\[4pt]1,&t=0.\\end{cases}$$\n\n证明对每个实数 $r<1$，将 $\\phi_r$ 视为复值函数时，它在 $\\mathbb{R}$ 上不正定。",
+      "title": "Furuichi 与 Eghbali Amlashi 的双曲函数比值非正定性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192239-686F-FuruichiEghbaliAmlashiHyperbolicRatio",
+  "review_scope": {
+    "boundary_cases": "The strict parameter bound leaves out one. The value at input zero is one, agreeing with the continuous quotient, and covers repeated samples. The empty matrix condition is vacuous.",
+    "correspondence": {
+      "conclusion": "For each permitted parameter the real ratio, included into the complex numbers, fails positive definiteness on the real line.",
+      "correspondence": "The Lean piecewise function supplies both branches. The finite matrix predicate implements the manuscript’s definition and its negation appears under the universal real parameter binder.",
+      "definitions": "The paper’s geometric bridge expression divided by the logarithmic mean gives the hyperbolic quotient. The continuous extension is one at zero. Positive definiteness tests the complex-valued kernel on all finite real samples.",
+      "hypotheses": "The parameter is real and strictly below one. The real input is unrestricted. Positivity of the hyperbolic cosine makes the real power well-defined throughout.",
+      "reviewer": "site-review-gtKZSPQC5veKV9Aylf5B_IwYVHfmvq667yj9FkYfN-k",
+      "scope": "The frozen target captures the two authors’ complete conjecture in the first part of Remark 3.2. The operator norm comparison motivates it within the mean range, and the subsequent TrureTuring theorem answers the scalar kernel conjecture.",
+      "source_statement": "Section 3, Remark 3.2, part one of the fixed preprint defines the ratio at the foot of page 8 and conjectures its failure of positive definiteness below one after the five-point example on page 9."
+    },
+    "dependencies": "The frozen statement imports Mathlib for real powers, hyperbolic functions, the scoped complex order and the finite matrix predicate. The proof citation is pinned to the TrureTuring declaration in the saved references.",
+    "domains": "Real parameters and real kernel inputs, complex kernel values, and all natural matrix sizes with real-indexed samples over the associated finite index type.",
+    "nonvacuity": "The bound includes the authors’ examples at two thirds and nine tenths and all negative real parameters. Finite real samples admit arbitrary sizes and repetitions.",
+    "preparer": "site-publication-2eab1a08a79c3b56ca2ca7804fd6b23717facc2d",
+    "reviewer": "site-review-gtKZSPQC5veKV9Aylf5B_IwYVHfmvq667yj9FkYfN-k",
+    "source_sha256": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a",
+    "target_digest": "50abee185f9700265ab3c59d16da6559277ee2436cb02608c67df05f6aeb4624"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shigeru Furuichi",
+      "Mehdi Eghbali Amlashi"
+    ],
+    "locator": "arXiv:2203.01134v2. Section 3, Remark 3.2, part one, pages 8–9. The displayed equation at the foot of page 8 defines the ratio. The conjecture follows the five-point numerical example on page 9.",
+    "path": "README.md",
+    "prior_credit": "Shigeru Furuichi and Mehdi Eghbali Amlashi posed the conjecture and reported numerical examples at two thirds and nine tenths. The cited TrureTuring theorem proves the conjecture for every real parameter strictly below one.",
+    "revision": "2eab1a08a79c3b56ca2ca7804fd6b23717facc2d",
+    "sha256": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a"
+  },
+  "source_digest": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a",
+  "sources": {
+    "README.md": {
+      "sha256": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\n/-- The hyperbolic mean ratio with its removable value at zero. -/\nnoncomputable def furuichiEghbaliAmlashiPhi (r t : ℝ) : ℝ :=\n  if t = 0 then 1 else t * Real.cosh t ^ (1 - r) / Real.sinh t\n\n/-- Positive definiteness on the additive real group. -/\ndef furuichiEghbaliAmlashiPositiveDefinite (f : ℝ → ℂ) : Prop :=\n  ∀ (m : ℕ) (x : Fin m → ℝ),\n    Matrix.PosSemidef (fun i j ↦ f (x j - x i))\n\n/-- Furuichi and Eghbali Amlashi, arXiv:2203.01134v2, Remark 3.2(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℝ, r < 1 →\n    ¬ furuichiEghbaliAmlashiPositiveDefinite\n      (fun t => (furuichiEghbaliAmlashiPhi r t : ℂ))\n",
+    "state": "preparing",
+    "target_digest": "50abee185f9700265ab3c59d16da6559277ee2436cb02608c67df05f6aeb4624"
+  },
+  "target_id": "proposition"
+}
