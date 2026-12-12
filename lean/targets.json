@@ -24,6 +24,30 @@
           "value": "对每个严格小于一的实参数，该比值均不正定。参数从零到一且不取一时，由原文的比值判据可知，以对数平均为几何桥接平均上界的比较无法对所有酉不变范数统一成立。参数为三分之二时，以对数平均为上界的标量比较和希尔伯特–施密特范数比较仍成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict parameter bound leaves out one. The value at input zero is one, agreeing with the continuous quotient, and covers repeated samples. The empty matrix condition is vacuous.",
+        "correspondence": {
+          "conclusion": "For each permitted parameter the real ratio, included into the complex numbers, fails positive definiteness on the real line.",
+          "correspondence": "The Lean piecewise function supplies both branches. The finite matrix predicate implements the manuscript’s definition and its negation appears under the universal real parameter binder.",
+          "definitions": "The paper’s geometric bridge expression divided by the logarithmic mean gives the hyperbolic quotient. The continuous extension is one at zero. Positive definiteness tests the complex-valued kernel on all finite real samples.",
+          "hypotheses": "The parameter is real and strictly below one. The real input is unrestricted. Positivity of the hyperbolic cosine makes the real power well-defined throughout.",
+          "reviewer": "site-review-gtKZSPQC5veKV9Aylf5B_IwYVHfmvq667yj9FkYfN-k",
+          "scope": "The frozen target captures the two authors’ complete conjecture in the first part of Remark 3.2. The operator norm comparison motivates it within the mean range, and the subsequent TrureTuring theorem answers the scalar kernel conjecture.",
+          "source_statement": "Section 3, Remark 3.2, part one of the fixed preprint defines the ratio at the foot of page 8 and conjectures its failure of positive definiteness below one after the five-point example on page 9."
+        },
+        "dependencies": "The frozen statement imports Mathlib for real powers, hyperbolic functions, the scoped complex order and the finite matrix predicate. The proof citation is pinned to the TrureTuring declaration in the saved references.",
+        "domains": "Real parameters and real kernel inputs, complex kernel values, and all natural matrix sizes with real-indexed samples over the associated finite index type.",
+        "evidence": {
+          "audit_sha256": "6cf9e8cf205cb85b3d9f1d543d597dab5e41db7b877eecfab65cfe0af234cdd6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ba1b2396924138c7164d7959e17b6f8bad04ae2cac3c69c7450bb558a8d9860"
+        },
+        "nonvacuity": "The bound includes the authors’ examples at two thirds and nine tenths and all negative real parameters. Finite real samples admit arbitrary sizes and repetitions.",
+        "preparer": "site-publication-2eab1a08a79c3b56ca2ca7804fd6b23717facc2d",
+        "reviewer": "site-review-gtKZSPQC5veKV9Aylf5B_IwYVHfmvq667yj9FkYfN-k",
+        "source_sha256": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a",
+        "target_digest": "50abee185f9700265ab3c59d16da6559277ee2436cb02608c67df05f6aeb4624"
+      },
       "source": {
         "authors": [
           "Shigeru Furuichi",
@@ -35,7 +59,7 @@
         "revision": "2eab1a08a79c3b56ca2ca7804fd6b23717facc2d",
         "sha256": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50abee185f9700265ab3c59d16da6559277ee2436cb02608c67df05f6aeb4624"
     }
   }
