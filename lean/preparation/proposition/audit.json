@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input zero both means have value one on the pair of ones. The quotient of the input by its hyperbolic sine tends to one and the hyperbolic cosine power tends to one.",
+      "clause": "ratio",
+      "conclusion": "Substituting the exponential of twice the input and one into the original mean ratio yields the displayed nonzero expression. The Lean definition assigns exactly the two values specified in the manuscript.",
+      "definitions": "The nonzero branch multiplies the input by the real power of its hyperbolic cosine and divides by its hyperbolic sine. The exponent is one minus the parameter.",
+      "dependencies": "The target uses Mathlib real arithmetic, real powers and hyperbolic functions. The arithmetic, geometric and logarithmic means explain the formula in the paper.",
+      "hypotheses": "The hyperbolic cosine is positive at every real input. The hyperbolic sine is nonzero on the nonzero branch. The exponent is real throughout.",
+      "nonvacuity": "The nonzero branch covers both positive and negative real inputs. The separately defined zero branch supplies the diagonal kernel values for finite samples.",
+      "quantifiers": "The ratio accepts an arbitrary real parameter and an arbitrary real input. The parameter restriction occurs in the conjecture.",
+      "scope_and_credit": "The displayed quotient is attributed to Furuichi and Eghbali Amlashi in Remark 3.2, part one. The conjecture concerns this same continuously extended scalar function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sample values, including every diagonal entry, use the value one of the ratio. The empty finite index type in Lean gives the vacuous positive semidefinite condition.",
+      "clause": "positive-definiteness",
+      "conclusion": "For the even hyperbolic ratio the paper’s row-minus-column kernel equals the manuscript’s column-minus-row kernel. Homogeneity of the two means identifies it with the paper’s matrix of mean ratios.",
+      "definitions": "For a complex-valued function the matrix entry is the function applied to the column sample minus the row sample. Positive definiteness is positive semidefiniteness of all these matrices.",
+      "dependencies": "Mathlib provides the complex matrix positive semidefiniteness predicate. The replacement opens the ComplexOrder scope so that this predicate can use the complex partial order.",
+      "hypotheses": "There is no distinctness requirement on the sample. The positive real inputs appearing in the paper are covered by exponentiating twice each arbitrary real sample.",
+      "nonvacuity": "The definition tests all sample sizes, including the three-point and five-point examples considered by the authors. Arbitrary real sample values remain available.",
+      "quantifiers": "The manuscript requires every finite matrix size and every real sample of that size. Lean encodes them as a natural number and an arbitrary function from its finite index type to the reals.",
+      "scope_and_credit": "The finite formulation records the paper’s positive definiteness criterion on the real line. The numerical witnesses in the paper illustrate this criterion at two parameter values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter one lies outside the strict range. The input zero still contributes its defined value of one for every permitted parameter.",
+      "clause": "all-real-parameters-below-one",
+      "conclusion": "The requested conclusion is failure of positive definiteness for each permitted parameter. This means that for each parameter some finite real sample yields a matrix that fails positive semidefiniteness.",
+      "definitions": "The function passed to the predicate is the piecewise real hyperbolic ratio with its values included into the complex numbers.",
+      "dependencies": "The frozen proposition uses the preceding ratio and matrix predicate with Mathlib’s real-to-complex inclusion. The separately cited theorem supplies a proof of the complete proposition.",
+      "hypotheses": "The only parameter hypothesis is strict inequality below one. This quantifier includes zero and negative real parameters as stated in the conjecture.",
+      "nonvacuity": "The bound admits two thirds and nine tenths, the parameters of the authors’ examples, and also admits parameters arbitrarily close to one from below.",
+      "quantifiers": "The outer binder ranges over every real parameter satisfying the strict bound. The negation applies to positive definiteness, whose inner binders range over all finite real samples.",
+      "scope_and_credit": "The original conjecture belongs to Furuichi and Eghbali Amlashi. The TrureTuring declaration supplies the subsequent full-range formal proof. The independent power-mean and Heron-mean questions have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ba1b2396924138c7164d7959e17b6f8bad04ae2cac3c69c7450bb558a8d9860",
+  "repository": "lean4human/L4H-20261210-192239-686F-FuruichiEghbaliAmlashiHyperbolicRatio",
+  "reviewer_operation": "site-review-gtKZSPQC5veKV9Aylf5B_IwYVHfmvq667yj9FkYfN-k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint defines the ratio and gives the authors’ conjecture on pages 8 and 9. The three anchored clauses account for the entire statement: the ratio with its removable value, the finite complex matrix definition, and the universal real parameter bound with failure of positive definiteness. The statement preserves the complex inclusion and the open endpoint. The two numerical examples motivate the full conjecture, and the documented TrureTuring theorem proves the full range.",
+  "source_digest": "3b607ff36d6dcdb10920c526369a3d844380db2cc5c8b79d8a69b416ade5437a",
+  "target_id": "proposition"
+}
