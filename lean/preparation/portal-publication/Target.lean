@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ComplexOrder
+
 /-- The hyperbolic mean ratio with its removable value at zero. -/
 noncomputable def furuichiEghbaliAmlashiPhi (r t : ℝ) : ℝ :=
   if t = 0 then 1 else t * Real.cosh t ^ (1 - r) / Real.sinh t
